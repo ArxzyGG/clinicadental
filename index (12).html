@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Dental Tamarugal · Alto Hospicio</title>
+<meta name="description" content="Clínica Dental Tamarugal en Alto Hospicio: implantes, ortodoncia, endodoncia, estética dental y periodoncia. Agenda tu hora por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2a30;
+    --slate:#2e3a40;
+    --slate-2:#3a474e;
+    --mint:#5fc4b5;
+    --mint-dark:#3a9d8f;
+    --mint-soft:#e6f5f2;
+    --sand:#f7f4ee;
+    --white:#ffffff;
+    --muted:#5d6b72;
+    --line:#e3e8ea;
+    --radius:18px;
+    --shadow:0 18px 40px -18px rgba(31,42,48,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+  .wrap{width:min(1160px,92%);margin-inline:auto}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-dark);margin-bottom:.8rem}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:600;font-size:.97rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--mint);color:var(--ink);box-shadow:0 10px 24px -10px rgba(95,196,181,.8)}
+  .btn-primary:hover{background:#71d0c2}
+  .btn-ghost{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{border-color:var(--white)}
+  .btn svg{width:18px;height:18px}
+
+  /* Demo banner */
+  .demo{background:var(--mint-soft);color:var(--mint-dark);font-size:.82rem;text-align:center;padding:.45rem 1rem;font-weight:600}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(46,58,64,.96);backdrop-filter:blur(10px);color:var(--white)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:.7rem}
+  .brand svg{width:42px;height:42px}
+  .brand small{display:block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.75;font-weight:600}
+  .brand strong{font-family:'Fraunces',serif;font-size:1.35rem;letter-spacing:.08em;font-weight:600}
+  .nav-links{display:flex;gap:2rem;font-size:.93rem;font-weight:500}
+  .nav-links a{opacity:.85;transition:opacity .2s}
+  .nav-links a:hover{opacity:1;color:var(--mint)}
+  .nav .btn{padding:.65rem 1.15rem;font-size:.88rem}
+  .burger{display:none;background:none;border:0;color:var(--white);cursor:pointer}
+  .burger svg{width:28px;height:28px}
+
+  /* Hero */
+  .hero{background:var(--slate);color:var(--white);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(95,196,181,.22),transparent 65%);top:-200px;right:-160px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;padding:5rem 0 6rem;position:relative}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.9rem);margin-bottom:1.3rem}
+  .hero h1 em{font-style:italic;color:var(--mint)}
+  .hero p.lead{font-size:1.12rem;opacity:.85;max-width:33rem;margin-bottom:2rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2.6rem}
+  .hero-trust{display:flex;gap:2.2rem;flex-wrap:wrap}
+  .hero-trust div strong{display:block;font-family:'Fraunces',serif;font-size:1.9rem;color:var(--mint)}
+  .hero-trust div span{font-size:.85rem;opacity:.75}
+  .hero-photo{position:relative}
+  .hero-photo .main{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  .float-card{position:absolute;background:var(--white);color:var(--ink);border-radius:16px;padding:1rem 1.2rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.8rem;font-size:.88rem}
+  .float-card .dot{width:42px;height:42px;border-radius:12px;background:var(--mint-soft);display:grid;place-items:center;color:var(--mint-dark)}
+  .float-card .dot svg{width:22px;height:22px}
+  .float-card strong{display:block;font-size:.95rem}
+  .fc1{left:-28px;bottom:60px}
+  .fc2{right:-18px;top:40px}
+
+  /* Specialty strip */
+  .strip{background:var(--mint);color:var(--ink);overflow:hidden;white-space:nowrap;padding:1rem 0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+  .strip-track{display:inline-flex;gap:3rem;animation:slide 28s linear infinite}
+  .strip-track span::after{content:"✦";margin-left:3rem;opacity:.5}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:6rem 0}
+  .section-head{max-width:640px;margin-bottom:3.2rem}
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:1rem}
+  .section-head p{color:var(--muted);font-size:1.05rem}
+  .center{text-align:center;margin-inline:auto}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .about-photos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .about-photos img{border-radius:var(--radius);object-fit:cover;width:100%;height:100%}
+  .about-photos .tall{grid-row:span 2;aspect-ratio:3/5}
+  .about-photos .sq{aspect-ratio:1}
+  .about-text p{color:var(--muted);margin-bottom:1.1rem}
+  .checks{list-style:none;display:grid;gap:.75rem;margin:1.6rem 0 2rem}
+  .checks li{display:flex;gap:.7rem;align-items:flex-start;font-weight:500}
+  .checks li svg{flex:none;width:22px;height:22px;color:var(--mint-dark);margin-top:2px}
+
+  /* Services */
+  .services{background:var(--sand)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .svc{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .svc img{aspect-ratio:16/10;object-fit:cover;width:100%}
+  .svc-body{padding:1.5rem 1.5rem 1.7rem;display:flex;flex-direction:column;flex:1}
+  .svc h3{font-size:1.35rem;margin-bottom:.5rem}
+  .svc p{color:var(--muted);font-size:.95rem;flex:1}
+  .svc .price{margin-top:1.1rem;font-weight:700;color:var(--mint-dark);font-size:.9rem}
+  .tag{display:inline-block;background:var(--mint-soft);color:var(--mint-dark);font-size:.72rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;margin-bottom:.7rem;text-transform:uppercase;letter-spacing:.08em;align-self:flex-start}
+
+  /* Team */
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+  .doc{text-align:left}
+  .doc-photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;margin-bottom:1.1rem;background:var(--mint-soft);position:relative}
+  .doc-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .doc:hover .doc-photo img{transform:scale(1.05)}
+  .doc h3{font-size:1.2rem}
+  .doc .role{color:var(--mint-dark);font-weight:600;font-size:.88rem;margin:.2rem 0 .6rem}
+  .doc p{color:var(--muted);font-size:.9rem}
+
+  /* Why */
+  .why{background:var(--slate);color:var(--white)}
+  .why .section-head p{color:rgba(255,255,255,.75)}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+  .why-card{background:var(--slate-2);border-radius:var(--radius);padding:2rem 1.6rem;border:1px solid rgba(255,255,255,.07)}
+  .why-card .ic{width:52px;height:52px;border-radius:14px;background:rgba(95,196,181,.15);color:var(--mint);display:grid;place-items:center;margin-bottom:1.2rem}
+  .why-card .ic svg{width:26px;height:26px}
+  .why-card h3{font-size:1.2rem;margin-bottom:.5rem}
+  .why-card p{font-size:.92rem;opacity:.78}
+
+  /* FAQ */
+  .faq-list{max-width:780px;margin-inline:auto;display:grid;gap:.8rem}
+  details{border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.4rem;background:var(--white)}
+  details[open]{border-color:var(--mint);box-shadow:0 10px 30px -20px rgba(58,157,143,.6)}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--mint-dark);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:.8rem}
+
+  /* Contact */
+  .contact{background:var(--sand)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .card{background:var(--white);border-radius:22px;padding:2.4rem;box-shadow:var(--shadow)}
+  .card h3{font-size:1.6rem;margin-bottom:.4rem}
+  .card > p{color:var(--muted);margin-bottom:1.6rem}
+  form{display:grid;gap:1rem}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  label{font-size:.82rem;font-weight:600;display:block;margin-bottom:.35rem}
+  input,select,textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:.95rem;background:var(--white);color:var(--ink);transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--mint)}
+  textarea{resize:vertical;min-height:90px}
+  form .btn{justify-content:center;width:100%}
+  .info-list{display:grid;gap:1.2rem;margin-bottom:1.6rem}
+  .info{display:flex;gap:1rem;align-items:flex-start}
+  .info .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--mint-soft);color:var(--mint-dark);display:grid;place-items:center}
+  .info .ic svg{width:22px;height:22px}
+  .info strong{display:block}
+  .info span{color:var(--muted);font-size:.93rem}
+  .hours{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:.3rem}
+  .hours td{padding:.3rem 0;border-bottom:1px dashed var(--line)}
+  .hours td:last-child{text-align:right;font-weight:600}
+  .map{border-radius:16px;overflow:hidden;height:220px;border:0;width:100%}
+
+  /* Footer */
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.5rem 0 2rem;font-size:.9rem}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+  footer .brand{color:var(--white);margin-bottom:1rem}
+  footer h4{color:var(--white);font-size:.95rem;margin-bottom:.9rem}
+  footer ul{list-style:none;display:grid;gap:.45rem}
+  footer a:hover{color:var(--mint)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem}
+
+  /* WhatsApp float */
+  .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(37,211,102,.7);transition:transform .2s}
+  .wa:hover{transform:scale(1.08)}
+  .wa svg{width:32px;height:32px;color:#fff}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Image fallback */
+  img.broken{background:linear-gradient(135deg,var(--mint-soft),#cfe9e4);min-height:160px}
+
+  @media (max-width:980px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-photo{max-width:480px}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .team-grid,.why-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .nav-links,.nav .btn{display:none}
+    .burger{display:block}
+    .nav-links.open{display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:var(--slate);padding:1.4rem 4%;gap:1.1rem;border-top:1px solid rgba(255,255,255,.1)}
+    section{padding:4.2rem 0}
+    .hero-grid{padding:3.2rem 0 4rem}
+    .fc1{left:10px}.fc2{right:10px}
+    .svc-grid,.row{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .card{padding:1.7rem}
+  }
+  @media (max-width:480px){
+    .team-grid,.why-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Sitio de demostración · los datos, nombres y precios son de ejemplo</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Clínica Dental Tamarugal">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" stroke="#5fc4b5" stroke-width="2"/>
+        <path d="M32 50V30M32 36l-8-8M32 33l9-9M32 41l-11-5M32 40l11-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <g fill="#5fc4b5">
+          <circle cx="22" cy="24" r="4.5"/><circle cx="30" cy="18" r="5"/><circle cx="40" cy="20" r="4.8"/>
+          <circle cx="45" cy="29" r="4"/><circle cx="18" cy="33" r="3.8"/><circle cx="35" cy="26" r="3.4"/>
+        </g>
+        <path d="M24 50h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span><small>Clínica Dental</small><strong>TAMARUGAL</strong></span>
+    </a>
+    <nav class="nav-links" id="menu">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#contacto" class="btn btn-primary">Agendar hora</a>
+    <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="inicio" style="padding:0">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--mint)">Odontología integral en Alto Hospicio</span>
+      <h1>Sonrisas sanas, <em>cerca de tu casa.</em></h1>
+      <p class="lead">En Clínica Dental Tamarugal cuidamos a toda la familia con especialistas en implantes, ortodoncia, endodoncia, estética y periodoncia, sin tener que bajar a Iquique.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/56912345678?text=Hola%2C%20quiero%20agendar%20una%20hora%20en%20Cl%C3%ADnica%20Dental%20Tamarugal" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+          Agenda por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#servicios">Ver tratamientos</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>+10</strong><span>años atendiendo</span></div>
+        <div><strong>+5.000</strong><span>pacientes</span></div>
+        <div><strong>5</strong><span>especialidades</span></div>
+      </div>
+    </div>
+    <div class="hero-photo reveal">
+      <img class="main" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Dentista atendiendo a una paciente en la clínica">
+      <div class="float-card fc1">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><strong>Fonasa e Isapres</strong>Consulta tu convenio</div>
+      </div>
+      <div class="float-card fc2">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div><strong>Hora esta semana</strong>Evaluación $15.000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Implantes</span><span>Ortodoncia</span><span>Endodoncia</span><span>Estética dental</span><span>Periodoncia</span><span>Odontopediatría</span><span>Urgencias</span>
+    <span>Implantes</span><span>Ortodoncia</span><span>Endodoncia</span><span>Estética dental</span><span>Periodoncia</span><span>Odontopediatría</span><span>Urgencias</span>
+  </div>
+</div>
+
+<section id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-photos reveal">
+      <img class="tall" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80" alt="Box de atención dental">
+      <img class="sq" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=600&q=80" alt="Paciente sonriendo después de su tratamiento">
+      <img class="sq" src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80" alt="Instrumental dental esterilizado">
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Nuestra clínica</span>
+      <h2 style="font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:1.2rem">Como el tamarugo: raíces firmes en el norte.</h2>
+      <p>Clínica Dental Tamarugal nació en Alto Hospicio con una idea simple: que las familias de la comuna tengan atención dental de especialidad a pasos de su casa, con precios claros y un trato cercano.</p>
+      <p>Tomamos el nombre del tamarugo, el árbol que resiste en plena pampa. Así entendemos la salud dental: algo que se construye con cuidado, constancia y buenos cimientos.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Presupuesto por escrito antes de empezar cualquier tratamiento</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Esterilización certificada y material de un solo uso</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Pago en cuotas con tarjeta y planes para tratamientos largos</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Atención para niños, adultos y adultos mayores</li>
+      </ul>
+      <a href="#equipo" class="btn btn-primary">Conoce al equipo</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Tratamientos</span>
+      <h2>Todo lo que tu sonrisa necesita, en un solo lugar</h2>
+      <p>Empezamos con una evaluación completa y te explicamos tus opciones con palabras simples, sin apuro y sin compromiso.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=700&q=80" alt="Modelo de implante dental">
+        <div class="svc-body"><span class="tag">Especialidad</span><h3>Implantes dentales</h3><p>Reemplazamos piezas perdidas con implantes de titanio que se ven, se sienten y funcionan como un diente natural.</p><span class="price">Evaluación con radiografía incluida</span></div>
+      </article>
+      <article class="svc reveal">
+        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=700&q=80" alt="Sonrisa con ortodoncia">
+        <div class="svc-body"><span class="tag">Especialidad</span><h3>Ortodoncia</h3><p>Brackets metálicos, estéticos y alineadores invisibles para niños, jóvenes y adultos. Controles mensuales incluidos.</p><span class="price">Desde $39.990 mensuales</span></div>
+      </article>
+      <article class="svc reveal">
+        <img src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?auto=format&fit=crop&w=700&q=80" alt="Dentista realizando un tratamiento de conducto">
+        <div class="svc-body"><span class="tag">Especialidad</span><h3>Endodoncia</h3><p>Tratamiento de conducto para salvar tu diente y quitar el dolor, con anestesia efectiva y en pocas sesiones.</p><span class="price">Desde $120.000</span></div>
+      </article>
+      <article class="svc reveal">
+        <img src="https://images.unsplash.com/photo-1581585504786-7f8b7ff0b5f8?auto=format&fit=crop&w=700&q=80" alt="Sonrisa blanca después de un blanqueamiento">
+        <div class="svc-body"><span class="tag">Estética</span><h3>Estética dental</h3><p>Blanqueamiento, carillas y diseño de sonrisa para que vuelvas a sonreír en las fotos con confianza.</p><span class="price">Blanqueamiento desde $149.990</span></div>
+      </article>
+      <article class="svc reveal">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80" alt="Revisión de encías">
+        <div class="svc-body"><span class="tag">Especialidad</span><h3>Periodoncia</h3><p>Tratamos encías que sangran, mal aliento y dientes sueltos. Detectarlo a tiempo evita perder piezas.</p><span class="price">Limpieza profunda desde $35.000</span></div>
+      </article>
+      <article class="svc reveal">
+        <img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=700&q=80" alt="Niño en control dental">
+        <div class="svc-body"><span class="tag">Familia</span><h3>Odontología general</h3><p>Limpiezas, tapaduras, extracciones, controles para niños y urgencias del día. Tu primera parada para todo.</p><span class="price">Limpieza desde $25.000</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nuestro equipo</span>
+      <h2>Especialistas que te explican todo</h2>
+      <p>Cada tratamiento lo ve el especialista correspondiente. Así tienes a la persona indicada para tu caso, no a alguien que hace de todo.</p>
+    </div>
+    <div class="team-grid">
+      <article class="doc reveal">
+        <div class="doc-photo"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="Dra. Camila Rojas"></div>
+        <h3>Dra. Camila Rojas</h3>
+        <div class="role">Directora clínica · Implantología</div>
+        <p>Cirujano dentista de la Universidad de Chile, especialista en implantes. Fundó la clínica para llevar especialidades a Alto Hospicio.</p>
+      </article>
+      <article class="doc reveal">
+        <div class="doc-photo"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80" alt="Dr. Matías Fuentes"></div>
+        <h3>Dr. Matías Fuentes</h3>
+        <div class="role">Ortodoncia</div>
+        <p>Más de 8 años alineando sonrisas con brackets y alineadores invisibles. Atiende niños desde los 7 años.</p>
+      </article>
+      <article class="doc reveal">
+        <div class="doc-photo"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" alt="Dra. Javiera Contreras"></div>
+        <h3>Dra. Javiera Contreras</h3>
+        <div class="role">Endodoncia · Estética</div>
+        <p>Experta en tratamientos de conducto y diseño de sonrisa. Pacientes con miedo al dentista la buscan por su calma.</p>
+      </article>
+      <article class="doc reveal">
+        <div class="doc-photo"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Dr. Felipe Araya"></div>
+        <h3>Dr. Felipe Araya</h3>
+        <div class="role">Periodoncia</div>
+        <p>Especialista en encías y tejidos de soporte. Trabaja junto a implantología en los casos de rehabilitación completa.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="color:var(--mint)">Por qué elegirnos</span>
+      <h2>Atención de especialidad, sin bajar a Iquique</h2>
+      <p>Pensamos la clínica para que ir al dentista sea simple, claro y sin sorpresas.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>En tu comuna</h3><p>Ahorra el viaje y el tiempo: atendemos en pleno Alto Hospicio.</p></div>
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Urgencias del día</h3><p>¿Dolor fuerte? Escríbenos y te buscamos un espacio hoy mismo.</p></div>
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>Pago en cuotas</h3><p>Débito, crédito y transferencia. Planes para tratamientos largos.</p></div>
+      <div class="why-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></svg></div><h3>Trato cercano</h3><p>Te explicamos cada paso. Nada se hace sin que lo entiendas y aceptes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details open><summary>¿Atienden con Fonasa o Isapre?</summary><p>Sí, trabajamos con Fonasa (modalidad libre elección en prestaciones con código) y emitimos boletas para reembolso en Isapres y seguros complementarios. Escríbenos para revisar tu caso.</p></details>
+      <details><summary>¿Cuánto cuesta la primera evaluación?</summary><p>La evaluación cuesta $15.000 e incluye revisión completa y plan de tratamiento con presupuesto. Si inicias tratamiento, se descuenta del total.</p></details>
+      <details><summary>¿Atienden urgencias?</summary><p>Sí. Si tienes dolor, inflamación o se te quebró un diente, escríbenos por WhatsApp y te damos hora el mismo día según disponibilidad.</p></details>
+      <details><summary>¿Atienden a niños?</summary><p>Sí, desde los 2 años. Hacemos controles, sellantes, flúor y ortodoncia interceptiva en un ambiente tranquilo para los más pequeños.</p></details>
+      <details><summary>¿Puedo pagar en cuotas?</summary><p>Aceptamos tarjetas de crédito en cuotas, débito y transferencia. Para implantes y ortodoncia armamos planes de pago a tu medida.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2>Agenda tu hora hoy</h2>
+      <p>Completa el formulario y te respondemos por WhatsApp en menos de una hora en horario de atención.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="card reveal">
+        <h3>Solicita tu hora</h3>
+        <p>Tus datos solo se usan para coordinar tu atención.</p>
+        <form id="booking">
+          <div class="row">
+            <div><label for="nombre">Nombre</label><input id="nombre" required placeholder="Tu nombre"></div>
+            <div><label for="tel">Teléfono</label><input id="tel" type="tel" required placeholder="+56 9 ..."></div>
+          </div>
+          <div class="row">
+            <div><label for="trat">Tratamiento</label>
+              <select id="trat">
+                <option>Evaluación general</option><option>Implantes</option><option>Ortodoncia</option>
+                <option>Endodoncia</option><option>Estética dental</option><option>Periodoncia</option><option>Urgencia</option>
+              </select></div>
+            <div><label for="dia">Día preferido</label>
+              <select id="dia"><option>Lo antes posible</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select></div>
+          </div>
+          <div><label for="msg">Mensaje (opcional)</label><textarea id="msg" placeholder="Cuéntanos brevemente qué te pasa"></textarea></div>
+          <button class="btn btn-primary" type="submit">Enviar por WhatsApp</button>
+        </form>
+      </div>
+      <div class="card reveal">
+        <h3>Visítanos</h3>
+        <p>Estamos en Alto Hospicio, con acceso fácil desde la locomoción colectiva.</p>
+        <div class="info-list">
+          <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><strong>Dirección</strong><span>Av. Ejemplo 1234, Alto Hospicio, Tarapacá</span></div></div>
+          <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></div><div><strong>Teléfono / WhatsApp</strong><span><a href="tel:+56912345678">+56 9 1234 5678</a></span></div></div>
+          <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div style="flex:1"><strong>Horario</strong>
+            <table class="hours">
+              <tr><td>Lunes a viernes</td><td>10:00 – 20:00</td></tr>
+              <tr><td>Sábado</td><td>10:00 – 14:00</td></tr>
+              <tr><td>Domingo</td><td>Cerrado</td></tr>
+            </table></div></div>
+        </div>
+        <iframe class="map" loading="lazy" title="Mapa de Alto Hospicio" src="https://maps.google.com/maps?q=Alto%20Hospicio%2C%20Tarapac%C3%A1&z=14&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:40px;height:40px">
+            <circle cx="32" cy="32" r="31" stroke="#5fc4b5" stroke-width="2"/>
+            <path d="M32 50V30M32 36l-8-8M32 33l9-9M32 41l-11-5M32 40l11-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <g fill="#5fc4b5"><circle cx="22" cy="24" r="4.5"/><circle cx="30" cy="18" r="5"/><circle cx="40" cy="20" r="4.8"/><circle cx="45" cy="29" r="4"/><circle cx="18" cy="33" r="3.8"/><circle cx="35" cy="26" r="3.4"/></g>
+            <path d="M24 50h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span><small>Clínica Dental</small><strong>TAMARUGAL</strong></span>
+        </div>
+        <p>Odontología integral y de especialidad para las familias de Alto Hospicio.</p>
+      </div>
+      <div>
+        <h4>Tratamientos</h4>
+        <ul><li><a href="#servicios">Implantes</a></li><li><a href="#servicios">Ortodoncia</a></li><li><a href="#servicios">Endodoncia</a></li><li><a href="#servicios">Estética dental</a></li><li><a href="#servicios">Periodoncia</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul><li>Av. Ejemplo 1234, Alto Hospicio</li><li><a href="tel:+56912345678">+56 9 1234 5678</a></li><li><a href="mailto:contacto@clinicatamarugal.cl">contacto@clinicatamarugal.cl</a></li><li><a href="#" aria-label="Instagram">Instagram · @clinicatamarugal</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Clínica Dental Tamarugal. Todos los derechos reservados.</span>
+      <span>Sitio de demostración · datos de ejemplo</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/56912345678?text=Hola%2C%20quiero%20agendar%20una%20hora%20en%20Cl%C3%ADnica%20Dental%20Tamarugal" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script>
+  // Fallback si alguna foto no carga
+  document.querySelectorAll('img').forEach(function(img){
+    img.addEventListener('error', function(){ img.classList.add('broken'); img.removeAttribute('src'); }, {once:true});
+  });
+
+  // Animación al hacer scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Cerrar menú móvil al tocar un enlace
+  document.querySelectorAll('#menu a').forEach(function(a){
+    a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); });
+  });
+
+  // Formulario -> WhatsApp
+  document.getElementById('booking').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var t = 'Hola, quiero agendar una hora.%0A'
+      + 'Nombre: ' + encodeURIComponent(document.getElementById('nombre').value) + '%0A'
+      + 'Teléfono: ' + encodeURIComponent(document.getElementById('tel').value) + '%0A'
+      + 'Tratamiento: ' + encodeURIComponent(document.getElementById('trat').value) + '%0A'
+      + 'Día: ' + encodeURIComponent(document.getElementById('dia').value);
+    var m = document.getElementById('msg').value;
+    if(m){ t += '%0AMensaje: ' + encodeURIComponent(m); }
+    window.open('https://wa.me/56912345678?text=' + t, '_blank');
+  });
+</script>
+</body>
+</html>
